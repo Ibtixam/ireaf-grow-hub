@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-charcoal: var(--charcoal);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+
+  --shadow-elevate: 0 30px 80px -30px color-mix(in oklab, var(--navy-deep) 40%, transparent);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 12px 40px -20px color-mix(in oklab, var(--navy) 25%, transparent);
+  --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--teal) 55%, transparent);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.02 250);
+
+  --navy: oklch(0.28 0.07 258);
+  --navy-deep: oklch(0.18 0.06 260);
+  --charcoal: oklch(0.22 0.01 250);
+  --teal: oklch(0.65 0.11 200);
+  --teal-soft: oklch(0.92 0.03 200);
+  --ivory: oklch(0.985 0.005 100);
+  --gold: oklch(0.78 0.11 82);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 250);
+  --primary: var(--navy-deep);
+  --primary-foreground: oklch(0.985 0.005 100);
+  --secondary: oklch(0.97 0.008 250);
+  --secondary-foreground: var(--navy-deep);
+  --muted: oklch(0.965 0.006 250);
+  --muted-foreground: oklch(0.48 0.02 250);
+  --accent: var(--teal-soft);
+  --accent-foreground: var(--navy-deep);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0.005 100);
+  --border: oklch(0.92 0.008 250);
+  --input: oklch(0.92 0.008 250);
+  --ring: var(--teal);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@utility bg-navy-gradient {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, oklch(0.32 0.08 220) 100%);
+}
+
+@utility bg-hero-veil {
+  background: linear-gradient(90deg, oklch(0.14 0.05 260 / 0.92) 0%, oklch(0.14 0.05 260 / 0.65) 45%, oklch(0.14 0.05 260 / 0.1) 75%, transparent 100%);
+}
+
+@utility text-gradient-teal {
+  background: linear-gradient(90deg, var(--teal-soft), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hairline {
+  background-image: linear-gradient(to right, transparent, var(--color-border), transparent);
+  height: 1px;
+}
+
+@utility fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility card-lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elevate);
+    border-color: color-mix(in oklab, var(--teal) 40%, var(--color-border));
+  }
+}
